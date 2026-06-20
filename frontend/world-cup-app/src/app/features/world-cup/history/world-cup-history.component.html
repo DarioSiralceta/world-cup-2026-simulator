@@ -1,0 +1,116 @@
+<section class="card">
+  <div class="card-header">
+    <span class="card-title">Historial de mundiales</span>
+  </div>
+
+  <div *ngIf="hasError" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="!historyData && !hasError" class="loading">
+    Cargando...
+  </div>
+
+  <div *ngIf="historyData?.showNoDataState && !hasError" class="alert alert-info">
+    No hay mundiales disponibles
+  </div>
+
+  <ng-container *ngIf="historyData?.worldCups as worldCups">
+    <div *ngIf="worldCups.length > 0">
+      <div class="info-bar">
+        <p><strong>Total de mundiales:</strong> {{ historyData?.totalWorldCups }}</p>
+        <p><strong>Idioma:</strong> {{ historyData?.lang }}</p>
+      </div>
+
+      <ul class="worldcups-container">
+        <li *ngFor="let wc of worldCups" class="worldcup-card">
+          <div class="card-title-bar">
+            <h3>{{ wc.editionLabel }}</h3>
+            <span class="badge badge-accent">{{ wc.worldCupIdShort }}</span>
+          </div>
+
+          <div class="final-date" *ngIf="wc.finalPlayedAt">
+            <span class="date-label">Fecha de la final:</span>
+            <span class="date-value">{{ wc.finalPlayedAt | date: 'dd/MM/yyyy' }}</span>
+          </div>
+
+        <div class="podium-section">
+          <h4>Podio</h4>
+          <ul class="podium-grid">
+            <li class="podium-item">
+              <div class="medal">🥇</div>
+              <div class="team-info">
+                <span class="flag">{{ uiVisuals.getTeamFlag(wc.champion.teamId) }}</span>
+                <p class="team-name"><strong>{{ wc.champion.teamName }}</strong></p>
+              </div>
+            </li>
+            <li class="podium-item">
+              <div class="medal">🥈</div>
+              <div class="team-info">
+                <span class="flag">{{ uiVisuals.getTeamFlag(wc.runnerUp.teamId) }}</span>
+                <p class="team-name"><strong>{{ wc.runnerUp.teamName }}</strong></p>
+              </div>
+            </li>
+            <li class="podium-item">
+              <div class="medal">🥉</div>
+              <div class="team-info">
+                <span class="flag">{{ uiVisuals.getTeamFlag(wc.thirdPlace.teamId) }}</span>
+                <p class="team-name"><strong>{{ wc.thirdPlace.teamName }}</strong></p>
+              </div>
+            </li>
+            <li class="podium-item">
+              <div class="medal">4️⃣</div>
+              <div class="team-info">
+                <span class="flag">{{ uiVisuals.getTeamFlag(wc.fourthPlace.teamId) }}</span>
+                <p class="team-name"><strong>{{ wc.fourthPlace.teamName }}</strong></p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="stats-section">
+          <h4>Estadísticas</h4>
+          <p><strong>Partidos:</strong> {{ wc.totalMatches }}</p>
+          <p><strong>Goles totales:</strong> {{ wc.totalGoals }}</p>
+          <p><strong>Promedio goles/partido:</strong> {{ wc.avgGoalsPerMatch }}</p>
+          <p><strong>Tarjetas amarillas:</strong> {{ wc.yellowCards }}</p>
+          <p><strong>Tarjetas rojas:</strong> {{ wc.redCards }}</p>
+        </div>
+
+        <div class="highlights-section">
+          <h4>Destacados</h4>
+          <p *ngIf="wc.topScorer.hasData">
+            <strong>Máximo goleador:</strong> {{ uiVisuals.getTeamFlag(wc.topScorer.teamId) }} {{ wc.topScorer.playerName }} ({{ wc.topScorer.teamName }}) - {{ wc.topScorer.value }} goles
+          </p>
+          <p *ngIf="!wc.topScorer.hasData">
+            <strong>Máximo goleador:</strong> Sin datos
+          </p>
+
+          <p *ngIf="wc.topAssist.hasData">
+            <strong>Máximo asistidor:</strong> {{ uiVisuals.getTeamFlag(wc.topAssist.teamId) }} {{ wc.topAssist.playerName }} ({{ wc.topAssist.teamName }}) - {{ wc.topAssist.value }} asistencias
+          </p>
+          <p *ngIf="!wc.topAssist.hasData">
+            <strong>Máximo asistidor:</strong> Sin datos
+          </p>
+
+          <p *ngIf="wc.fairPlay.hasData">
+            <strong>Juego limpio:</strong> {{ uiVisuals.getTeamFlag(wc.fairPlay.teamId) }} {{ wc.fairPlay.teamName }} - {{ wc.fairPlay.fairPlayPoints }} pts
+          </p>
+          <p *ngIf="!wc.fairPlay.hasData">
+            <strong>Juego limpio:</strong> Sin datos
+          </p>
+
+          <p *ngIf="wc.worstFairPlay?.hasData">
+            <strong>Peor juego limpio:</strong> {{ uiVisuals.getTeamFlag(wc.worstFairPlay.teamId) }} {{ wc.worstFairPlay.teamName }} - {{ wc.worstFairPlay.fairPlayPoints }} pts
+          </p>
+          <p *ngIf="!wc.worstFairPlay?.hasData">
+            <strong>Peor juego limpio:</strong> Sin datos
+          </p>
+        </div>
+
+        <hr>
+      </li>
+    </ul>
+  </div>
+  </ng-container>
+</section>

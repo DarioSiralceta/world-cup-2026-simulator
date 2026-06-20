@@ -1,0 +1,51 @@
+
+<div *ngIf="pageState as pageState">
+  <div class="empty-state" *ngIf="pageState.loading">
+    <p>Cargando camino del equipo</p>
+  </div>
+</div>
+<div class="empty-state" *ngIf="!pageState.loading && pageState.errorMessage">
+  <p>{{ pageState.errorMessage }}</p>
+</div>
+<div class="empty-state" *ngIf="!pageState.loading && !pageState.errorMessage && pageState.showNoSimulationState">
+  <p>Todavía no hay un Mundial simulado. Ejecutá una simulación primero para ver el camino del equipo.</p>
+</div>
+<div *ngIf="!pageState.loading && pageState.journey">
+
+  <!-- Banner principal -->
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Camino del equipo</span>
+      <span class="badge badge-green" *ngIf="pageState.journey.isChampion">⭐ Campeón</span>
+      <span class="journey-stage" *ngIf="!pageState.journey.isChampion">{{ pageState.journey.stageReachedLabel }}</span>
+    </div>
+    <p class="journey-summary" *ngIf="pageState.journey.summary">{{ pageState.journey.summary }}</p>
+
+    <p class="journey-played">Partidos jugados: <strong>{{ pageState.journey.matchesPlayed }}</strong></p>
+  </div>
+
+  <!-- Timeline de partidos -->
+
+  <div class="card journey-section">
+    <div class="card-header">
+      <span class="card-title">Partidos disputados</span>
+    </div>
+
+    <div class="empty-state" *ngIf="!pageState.journey.matches.length">
+      <p>Todavía no hay partidos en el camino del equipo.</p>
+    </div>
+
+    <ul class="journey-list" *ngIf="pageState.journey.matches.length">
+      <li class="journey-card" *ngFor="let match of pageState.journey.matches">
+        <span class="j-stage">{{ match.stageLabel }}</span>
+        <span class="j-score">{{ match.isPending ? 'Pendiente' : match.scoreLabel }}</span>
+        <span class="j-vs">{{ match.opponentFlag }} {{ match.opponentTeamName }}</span>
+        <span class="journey-res" *ngIf="!match.isPending">{{ match.resolutionLabel }}</span>
+        <span class="j-badge journey-result" [ngClass]="getResultBadgeClass(match.resultStyle)">
+          {{ match.resultLabel }}
+        </span>
+      </li>
+    </ul>
+  </div>
+</div>

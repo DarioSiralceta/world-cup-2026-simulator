@@ -1,0 +1,267 @@
+:host {
+  --color-qualified: #4caf50;
+  --color-qualified-bg: rgba(76, 175, 80, 0.2);
+  --color-qualified-subtle: rgba(76, 175, 80, 0.08);
+
+  --color-best-third: #2196f3;
+  --color-best-third-bg: rgba(33, 150, 243, 0.2);
+  --color-best-third-subtle: rgba(33, 150, 243, 0.08);
+}
+
+.qualification-mark-qualified {
+  color: var(--color-qualified);
+}
+
+.qualification-mark-best-third {
+  color: var(--color-best-third);
+}
+
+.group-tabs {
+  display: flex;
+  width: 100%;
+  gap: 8px;
+  background: var(--bg-card);
+  border-radius: 16px;
+  padding: 6px;
+  margin-top: 20px;
+  margin-bottom: 18px;
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  flex-wrap: nowrap;
+  overflow-x: hidden;
+}
+
+.group-tabs button {
+  flex: 1 1 0;
+  min-width: 0;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text-primary);
+  padding: 8px 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.group-tabs button.active,
+.group-tabs button:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.group-tabs button.active {
+  background: var(--team-brand-gradient-soft);
+  color: var(--text-primary);
+  box-shadow: inset 0 0 0 1px rgba(255, 209, 0, 0.38);
+  border: 1px solid rgba(255, 209, 0, 0.22);
+}
+
+.group-tabs button:focus-visible {
+  outline: 2px solid var(--team-primary);
+  outline-offset: 2px;
+}
+
+.group-table {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.group-table table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.group-table table thead {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.group-table table thead th {
+  padding: 8px 10px;
+  text-align: center;
+  font-weight: 700;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.group-table table tbody td {
+  padding: 8px 10px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 13px;
+}
+
+
+tfoot td {
+  border-right: none;
+  border-bottom: none;
+  padding: 8px 12px;
+}
+
+.group-table table tbody td:nth-child(2) {
+  text-align: left;
+}
+
+.position-cell {
+  font-weight: 700;
+  text-align: center;
+  width: 40px;
+}
+
+.position-cell.qualified {
+  background: var(--color-qualified-subtle);
+  color: var(--color-qualified);
+}
+
+.position-cell.best-third {
+  background: var(--color-best-third-bg);
+  color: var(--color-best-third);
+}
+
+tr.selected-team td:not(.position-cell) {
+  background: var(--team-brand-gradient-soft);
+}
+
+.classification-legend {
+  margin-top: 16px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.classification-legend dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  margin-top: 8px;
+  color: var(--text-primary);
+}
+
+.classification-legend dt:first-child {
+  margin-top: 0;
+}
+
+.classification-legend dd {
+  margin-left: 30px;
+  margin-bottom: 12px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.summary-row {
+  font-size: 12px;
+  color: var(--text-muted);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.summary-row td {
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+
+/* Responsive Styles - Other device sizes */
+@media (max-width: 1024px) {
+  .group-tabs {
+    gap: 6px;
+    padding: 6px;
+  }
+
+  .group-tabs button {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .group-table table {
+    font-size: 12px;
+  }
+
+  .group-table table thead th {
+    padding: 6px 8px;
+  }
+
+  .group-table table tbody td {
+    padding: 6px 8px;
+  }
+}
+
+@media (max-width: 768px) {
+  .group-tabs {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .group-tabs button {
+    flex: 1 1 calc(50% - 4px);
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .group-table table {
+    font-size: 11px;
+    border: none;
+  }
+
+  .group-table table thead th {
+    padding: 4px 6px;
+    font-size: 10px;
+  }
+
+  .group-table table tbody td {
+    padding: 4px 6px;
+  }
+
+  .group-table table thead th:nth-child(n+6),
+  .group-table table tbody td:nth-child(n+6) {
+    display: none;
+  }
+
+  .summary-row td {
+    padding: 8px 6px;
+    font-size: 11px;
+  }
+
+  .classification-legend {
+    margin-top: 12px;
+    padding: 8px;
+  }
+
+  .classification-legend dt {
+    font-size: 12px;
+    gap: 6px;
+  }
+
+  .classification-legend dd {
+    margin-left: 24px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .group-tabs button {
+    flex: 1 1 100%;
+    font-size: 11px;
+  }
+
+  .group-table table {
+    font-size: 10px;
+  }
+
+  .group-table table thead th,
+  .group-table table tbody td {
+    padding: 3px 4px;
+  }
+}

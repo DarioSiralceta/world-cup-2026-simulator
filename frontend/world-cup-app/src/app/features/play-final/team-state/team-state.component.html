@@ -1,0 +1,106 @@
+<div *ngIf="data as match; else emptyState">
+  <section class="header-card">
+    <h1>Estado del Equipo</h1>
+    <h2>{{ match.score }}</h2>
+    <p>Minuto {{ match.minute }} | Turno {{ match.turn }}</p>
+  </section>
+
+  <section class="teams-summary">
+    <article class="team-card" *ngFor="let team of getTeams()">
+      <header class="team-header">
+        <h2>⚽ {{ team.name }}</h2>
+
+        <div class="team-info">
+          <p>Formación: <b>{{ team.formation }}</b></p>
+          <p>Estrategia: <b>{{ team.strategy }}</b></p>
+          <p>DT: <b>{{ team.coachName }}</b></p>
+          <p>Perfil: <b>{{ team.coachProfile }}</b></p>
+        </div>
+      </header>
+
+      <h3>Datos tácticos</h3>
+
+      <div class="stats">
+        <div>
+          <span>Ataque</span>
+          <strong>{{ getAttack(team) }}</strong>
+        </div>
+
+        <div>
+          <span>Defensa</span>
+          <strong>{{ getDefense(team) }}</strong>
+        </div>
+
+        <div>
+          <span>Medio</span>
+          <strong>{{ getMidfield(team) }}</strong>
+        </div>
+      </div>
+
+      <div class="sub-info">
+        <p>Sustituciones: <b>{{ team.substitutionsUsed ?? 0 }}</b></p>
+        <p>Disponibles: <b>{{ team.remainingSubstitutions ?? 0 }}</b></p>
+      </div>
+    </article>
+  </section>
+
+  <section class="players-grid">
+    <article class="players-card" *ngFor="let team of getTeams()">
+      <h3>Titulares - {{ team.name }}</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Pos</th>
+            <th>Jugador</th>
+            <th>Energía</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let player of getStarters(team)">
+            <td>{{ player.shirtNumber }}</td>
+            <td>{{ player.position }}</td>
+            <td>
+              {{ player.name }}
+              <span *ngIf="player.isCaptain">⭐</span>
+            </td>
+            <td>{{ energyLabel(player.energy) }} ({{ player.energy }})</td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+
+    <article class="players-card" *ngFor="let team of getTeams()">
+      <h3>Suplentes - {{ team.name }}</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Pos</th>
+            <th>Jugador</th>
+            <th>Energía</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let player of getSubstitutes(team)">
+            <td>{{ player.shirtNumber }}</td>
+            <td>{{ player.position }}</td>
+            <td>{{ player.name }}</td>
+            <td>{{ energyLabel(player.energy) }} ({{ player.energy }})</td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+  </section>
+</div>
+
+<ng-template #emptyState>
+  <section class="empty-state">
+    <h2>🏟️ No hay una final activa</h2>
+    <p>Simulá una final para ver el estado del equipo.</p>
+  </section>
+</ng-template>

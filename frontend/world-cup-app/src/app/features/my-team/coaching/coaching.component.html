@@ -1,0 +1,371 @@
+<div
+  *ngIf="!pageState.loading && !pageState.errorMessage && !hasData "
+  class="card">
+
+  <div class="card-header">
+    <span class="card-title">
+      Cuerpo técnico
+    </span>
+  </div>
+
+  <p>
+    No hay información de entrenadores.
+  </p>
+
+</div>
+
+<div
+  *ngIf="pageState.loading"
+  class="card">
+
+  <div class="card-header">
+    <span class="card-title">
+      Cargando
+    </span>
+  </div>
+
+  <p>Cargando información de entrenadores...</p>
+
+</div>
+
+<div
+  *ngIf="!pageState.loading && pageState.errorMessage"
+  class="card">
+
+  <div class="card-header">
+    <span class="card-title">
+      Error
+    </span>
+  </div>
+
+  <p>
+    {{ pageState.errorMessage }}
+  </p>
+
+</div>
+
+<div
+  *ngIf="!pageState.loading && !pageState.errorMessage && hasData ">
+
+  <div class="coaching-container">
+  <section class="card">
+
+    <div class="card-header">
+      <span class="card-title">Entrenador</span>
+    </div>
+
+
+      <div *ngIf="!pageState.loading && !pageState.errorMessage && pageState.coach">
+
+      <h2>{{ pageState.coach.name }}</h2>
+
+      <p>Nacionalidad: {{ pageState.coach.nationality }}</p>
+      <p>Edad: {{ pageState.coach.age }}</p>
+
+      <p>
+        Perfil:
+        {{ pageState.coach.profileLabel }}
+      </p>
+
+      <p class="compatibility-title">
+        {{ pageState.coach.profileDescription }}
+      </p>
+
+<div class="coach-stats-grid">
+
+  <div class="coach-stat">
+    <p>Risk Appetite: {{ pageState.coach.riskAppetite }}</p>
+    <progress
+      [value]="pageState.coach.riskAppetite"
+      max="100">
+    </progress>
+  </div>
+
+  <div class="coach-stat">
+    <p>Game Management: {{ pageState.coach.gameManagement }}</p>
+    <progress
+      [value]="pageState.coach.gameManagement"
+      max="100">
+    </progress>
+  </div>
+
+  <div class="coach-stat">
+    <p>Adaptability: {{ pageState.coach.adaptability }}</p>
+    <progress
+      [value]="pageState.coach.adaptability"
+      max="100">
+    </progress>
+  </div>
+
+  <div class="coach-stat">
+    <p>Pressing Bias: {{ pageState.coach.pressingBias }}</p>
+    <progress
+      [value]="pageState.coach.pressingBias"
+      max="100">
+    </progress>
+  </div>
+
+  <div class="coach-stat">
+    <p>Possession Bias: {{ pageState.coach.possessionBias }}</p>
+    <progress
+      [value]="pageState.coach.possessionBias"
+      max="100">
+    </progress>
+  </div>
+
+  <div class="coach-stat">
+    <p>Defense Bias: {{ pageState.coach.defenseBias }}</p>
+    <progress
+      [value]="pageState.coach.defenseBias"
+      max="100">
+    </progress>
+  </div>
+
+</div>
+  
+      </div>
+  </section>
+
+  <section class="card">
+
+    <div class="card-header">
+      <span class="card-title">Rating del equipo</span>
+    </div>
+
+    <div *ngIf="!pageState.loading && !pageState.errorMessage && pageState.stats">
+
+<div class="coach-stats-grid">
+
+  <div class="coach-stat">
+    <p>
+      {{ getStatLabel('attack') }}:
+
+      {{ pageState.coachingChanges?.finalAttack }}
+
+      =
+
+      {{ pageState.stats.attack }}
+
+      <span>
+        ({{ (pageState.coachingChanges?.attackImpact ?? 0) > 0 ? '+' : '' }}{{ pageState.coachingChanges?.attackImpact }})
+      </span>
+
+      <span *ngIf="!pageState.coachingChanges?.isCompatible">
+        (-{{ pageState.coachingChanges?.compatibilityPenalty }})
+      </span>
+    </p>
+
+    <progress
+      [value]="pageState.coachingChanges?.finalAttack"
+      max="100">
+    </progress>
+    </div>
+
+    <div class="coach-stat">
+    <p>
+      {{ getStatLabel('midfield') }}:
+
+      {{ pageState.coachingChanges?.finalMidfield }}
+
+      =
+
+      {{ pageState.stats.midfield }}
+
+      <span>
+        ({{ (pageState.coachingChanges?.midfieldImpact ?? 0) > 0 ? '+' : '' }}{{ pageState.coachingChanges?.midfieldImpact }})
+      </span>
+
+      <span *ngIf="!pageState.coachingChanges?.isCompatible">
+        (-{{ pageState.coachingChanges?.compatibilityPenalty }})
+      </span>
+    </p>
+
+    <progress
+      [value]="pageState.coachingChanges?.finalMidfield"
+      max="100">
+    </progress>
+    </div>
+
+    <div class="coach-stat">
+    <p>
+      {{ getStatLabel('defense') }}:
+
+      {{ pageState.coachingChanges?.finalDefense }}
+
+      =
+
+      {{ pageState.stats.defense }}
+
+      <span>
+        ({{ (pageState.coachingChanges?.defenseImpact ?? 0) > 0 ? '+' : '' }}{{ pageState.coachingChanges?.defenseImpact }})
+      </span>
+
+      <span *ngIf="!pageState.coachingChanges?.isCompatible">
+        (-{{ pageState.coachingChanges?.compatibilityPenalty }})
+      </span>
+    </p>
+
+    <progress
+      [value]="pageState.coachingChanges?.finalDefense"
+      max="100">
+    </progress>
+    </div>
+
+    <div class="coach-stat">
+    <p>{{ getStatLabel('overall') }}: {{ pageState.stats.overall }}</p>
+    <progress
+      [value]="pageState.stats.overall"
+      max="100">
+    </progress>
+    </div>
+    </div>
+
+<div class="coach-stats-grid">
+
+  <div class="coach-stat">
+      <p>
+        <strong>Estrategia actual:</strong>
+        {{ selectedStrategyInfo?.label  }}
+      </p>
+
+      <div class="compatibility-lists">
+
+        <div>
+          <p class="compatibility-title">
+            Formaciones compatibles
+          </p>
+
+          <div class="compatibility-buttons">
+
+            <button
+              type="button"
+              class="btn btn-primary"
+              *ngFor="let formation of selectedStrategyInfo?.compatibleFormations">
+
+              {{ formation }}
+
+            </button>
+
+          </div>
+        </div>
+        </div>
+        </div>
+        <div class="coach-stat">
+      <p>
+        <strong>Formación actual:</strong>
+        {{ pageState.stats.current_formation }}
+      </p>
+      
+
+      <div *ngIf="getSelectedFormation()">
+
+        <p class="compatibility-title">
+          Estrategias compatibles
+        </p>
+
+        <div class="compatibility-buttons">
+
+          <button
+            type="button"
+            class="btn btn-primary"
+            *ngFor="let strategy of getSelectedFormation()?.compatibleStrategies">
+
+            {{ getStrategyLabelByCode(strategy) }}
+
+          </button>
+
+        </div>
+
+      </div>
+      </div>
+
+    </div>
+
+    </div>
+
+  </section>
+
+</div>
+
+<section class="card">
+
+  <div class="card-header">
+    <span class="card-title">Configuración Táctica</span>
+    
+    <div class="compatibility-box"
+        [class.compatible]="pageState.coachingChanges?.isCompatible"
+        [class.incompatible]="!pageState.coachingChanges?.isCompatible">
+
+        <span *ngIf="pageState.coachingChanges?.isCompatible">
+          COMPATIBLE
+        </span>
+
+        <span *ngIf="!pageState.coachingChanges?.isCompatible">
+          INCOMPATIBLE (-{{ pageState.coachingChanges?.compatibilityPenalty }})
+        </span>
+
+    </div>
+  </div>
+
+<form (submit)="$event.preventDefault()">
+  <label for="strategy-select">
+    Estrategia
+  </label>
+
+  <select
+    id="strategy-select"
+    name="strategy"
+    class="form-control"
+    [(ngModel)]="pageState.selectedStrategy"
+    (ngModelChange)="onStrategyChange($event)">
+
+  <option
+    *ngFor="let strategy of pageState.strategies"
+    [value]="strategy.strategy">
+
+    {{ strategy.label }}
+
+  </option>
+
+  </select>
+
+  <p class="compatibility-title">
+    {{ selectedStrategyInfo?.description }}
+  </p>
+
+
+  <label for="formation-select">
+    Formación
+  </label>
+
+  <select
+    id="formation-select"
+    name="formation"
+    class="form-control"
+    [(ngModel)]="pageState.selectedFormation"
+    (ngModelChange)="onFormationChange($event)">
+
+    <option
+      *ngFor="let formation of pageState.formations"
+      [value]="formation.formation">
+
+      {{ formation.formation }}
+
+    </option>
+
+  </select>
+
+  <p class="compatibility-title">
+    {{ getSelectedFormation()?.description }}
+  </p>
+
+  <button
+    type="button"
+    class="btn btn-primary"
+    (click)="resetTactics()">
+
+    Restaurar táctica por defecto
+
+  </button>
+ </form>
+</section>

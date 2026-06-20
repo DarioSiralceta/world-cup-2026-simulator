@@ -1,0 +1,267 @@
+<section class="card">
+  <header class="card-header">
+    <h1 class="card-title">Jugar la final</h1>
+  </header>
+
+  <div *ngIf="pageState.loading" class="empty-state">
+    <p>Cargando información de la final...</p>
+  </div>
+
+  <div *ngIf="!pageState.loading && pageState.errorMessage" class="empty-state">
+    <p>{{ pageState.errorMessage }}</p>
+  </div>
+
+  <div *ngIf="!pageState.loading && !pageState.errorMessage && !pageState.currentWorldCupStatus" class="empty-state">
+    <p>No hay información disponible de la final.</p>
+  </div>
+
+  <main *ngIf="!pageState.loading && !pageState.errorMessage && pageState.currentWorldCupStatus" class="chat-layout">
+    <section class="chat-panel" aria-label="Chat de la final">
+      <div class="chat-messages" aria-live="polite" role="log">
+        <article *ngFor="let message of pageState.data?.messageItems ?? []" class="chat-msg"
+          [ngClass]="message.bubbleRole">
+          <div class="chat-bubble">
+            <span class="chat-icon" *ngIf="message.icon">
+              {{ message.icon }}
+            </span>
+
+            <strong *ngIf="message.teamName">{{ message.teamName }}:</strong>
+            {{ message.text }}
+          </div>
+        </article>
+
+        <article *ngIf="pageState.actionErrorMessage" class="chat-msg system error">
+          <div class="chat-bubble">
+            <p>{{ pageState.actionErrorMessage }}</p>
+          </div>
+        </article>
+
+        <article *ngIf="!pageState.data && pageState.currentWorldCupStatus.status === 'READY_FOR_FINAL'"
+          class="chat-msg system">
+          <div class="chat-bubble">
+            <p class="final-pending-message">
+              La final todavía no comenzó.
+            </p>
+
+            <button *ngIf="pageState.currentWorldCupStatus.canStartFinal" type="button" class="btn btn-accent"
+              (click)="startFinal()" [disabled]="pageState.starting">
+              {{ pageState.starting ? 'Iniciando final...' : 'Iniciar final' }}
+            </button>
+          </div>
+
+        </article>
+
+        <article *ngIf="!pageState.data && pageState.currentWorldCupStatus.status === 'ENDED'" class="chat-msg system">
+          <div class="chat-bubble">
+            <p class="final-pending-message">
+              La final ya terminó. Para jugar otra final, primero debe re-simularse.
+            </p>
+          </div>
+        </article>
+
+        <article *ngIf="pageState.data && !(pageState.data.messageItems.length)" class="chat-msg system">
+          <div class="chat-bubble">
+            No hay mensajes del partido todavía.
+          </div>
+        </article>
+      </div>
+
+      <form class="chat-input-row" aria-label="Opciones de jugabilidad de la final">
+        <div *ngIf="pageState.data?.options as options" class="quick-options-list">
+          <button type="button" class="quick-option-btn quick-option-btn-primary" *ngFor="let option of options"
+            (click)="selectChatOption(option)" [class.quick-option-selected]="lastSelectedOptionIndex === option.index"
+            [disabled]="!pageState.data || pageState.data.isFinished">
+
+            {{ option.label }}
+
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <aside class="chat-side" aria-label="Información de la final">
+      <section class="score-card" aria-labelledby="score-label">
+        <p id="score-label" class="score-teams">
+          {{ pageState.data ? 'Marcador actual' : 'Partido Final' }}
+        </p>
+
+        <div class="scoreboard" *ngIf="pageState.data as data; else pendingFinal">
+          <span>
+            <span class="team-flag">
+              {{ uiVisualsService.getTeamFlag(data.teamId) }}
+            </span>
+            {{ data.teamName }}
+          </span>
+
+          <strong class="score-value">
+            {{ data.score }}
+          </strong>
+
+          <span>
+            <span class="team-flag">
+              {{ uiVisualsService.getTeamFlag(data.opponentId) }}
+            </span>
+            {{ data.opponentName }}
+          </span>
+        </div>
+
+        <ng-template #pendingFinal>
+          <div class="final-matchup">
+            <span>
+              <span class="team-flag">
+                {{ uiVisualsService.getTeamFlag(pageState.currentWorldCupStatus.finalHomeTeam?.teamId) }}
+              </span>
+              {{ pageState.currentWorldCupStatus.finalHomeTeam?.teamName ?? 'Equipo' }}
+            </span>
+
+            <span class="vs-label">vs</span>
+
+            <span>
+              <span class="team-flag">
+                {{ uiVisualsService.getTeamFlag(pageState.currentWorldCupStatus.finalAwayTeam?.teamId) }}
+              </span>
+              {{ pageState.currentWorldCupStatus.finalAwayTeam?.teamName ?? 'Rival' }}
+            </span>
+          </div>
+        </ng-template>
+      </section>
+      <section class="on-field-box" *ngIf="pageState.data as data" aria-labelledby="match-state-title">
+        <p class="of-label" id="match-state-title">Estado del partido</p>
+
+        <p><strong>Minuto actual:</strong> {{ data.minute }}</p>
+        <p><strong>Turno:</strong> {{ data.turn }}</p>
+        <p><strong>Zona:</strong> {{ data.zoneLabel || data.zone || 'No informado' }}</p>
+
+        <p>
+          <strong>Posesión:</strong>
+          {{ data.possession === 'USER' ? data.teamName : data.opponentName }}
+        </p>
+
+        <p><strong>Jugador con balón:</strong> {{ data.ballCarrier || 'No informado' }}</p>
+      </section>
+
+      <section class="on-field-box" *ngIf="pageState.data as data" aria-labelledby="coaches-title">
+        <p class="of-label" id="coaches-title">Equipos técnicos</p>
+
+        <div class="coach-block">
+          <p><strong>{{ data.teamName }}</strong></p>
+          <p>DT: {{ data.teamCoachName }}</p>
+          <p>Perfil: {{ data.teamCoachProfile }}</p>
+        </div>
+
+        <hr />
+
+        <div class="coach-block">
+          <p><strong>{{ data.opponentName }}</strong></p>
+          <p>DT: {{ data.opponentCoachName }}</p>
+          <p>Perfil: {{ data.opponentCoachProfile }}</p>
+        </div>
+      </section>
+
+      <section class="side-card">
+        <h2>Táctica de los equipos</h2>
+
+        <div class="tactic-team">
+          <h3>{{ pageState.data?.teamName }}</h3>
+          <p><strong>Estrategia:</strong> {{ pageState.data?.teamStrategy }}</p>
+          <p><strong>Formación:</strong> {{ pageState.data?.teamFormation }}</p>
+        </div>
+
+        <hr class="tactic-divider">
+
+        <div class="tactic-team">
+          <h3>{{ pageState.data?.opponentName }}</h3>
+          <p><strong>Estrategia:</strong> {{ pageState.data?.opponentStrategy }}</p>
+          <p><strong>Formación:</strong> {{ pageState.data?.opponentFormation }}</p>
+        </div>
+      </section>
+
+      <section class="strategy-box" aria-labelledby="strategy-title">
+        <h2 id="strategy-title">Estrategia y formación</h2>
+
+        <label for="strategy-select">Estrategia</label>
+
+        <select id="strategy-select" class="form-control" [value]="pageState.data?.teamStrategy ?? 'ATTACK'"
+          [disabled]="!pageState.data || pageState.data.isFinished" (change)="onStrategyChange($event)">
+          <option *ngFor="let strategy of pageState.strategyCatalog" [value]="strategy.strategy">
+            {{ strategy.strategy }}
+          </option>
+        </select>
+
+        <button type="button" class="btn btn-primary" (click)="applyStrategy()"
+          [disabled]="!pageState.data || pageState.data.isFinished">
+          Aplicar estrategia
+        </button>
+
+        <label for="formation-select">Formación</label>
+
+        <select id="formation-select" class="form-control" [value]="pageState.data?.teamFormation ?? '4-3-3'"
+          [disabled]="!pageState.data || pageState.data.isFinished" (change)="onFormationChange($event)">
+          <option *ngFor="let formation of pageState.formationCatalog" [value]="formation.formation">
+            {{ formation.formation }}
+          </option>
+        </select>
+
+        <button type="button" class="btn btn-primary" (click)="applyFormation()"
+          [disabled]="!pageState.data || pageState.data.isFinished">
+          Aplicar formación
+        </button>
+
+        <p *ngIf="!pageState.data">
+          Debe iniciar una final para modificar estrategia y formación.
+        </p>
+
+        <p *ngIf="pageState.data && !pageState.data.isFinished">
+          La estrategia y formación pueden modificarse durante la final activa.
+        </p>
+
+        <p *ngIf="pageState.data?.isFinished">
+          La final ha terminado. No se pueden realizar cambios.
+        </p>
+      </section>
+
+      <section class="on-field-box" aria-labelledby="final-details-title">
+        <p class="of-label" id="final-details-title">Detalles de la final</p>
+
+        <p>
+          <strong>Estado:</strong>
+
+          <span *ngIf="pageState.data?.isFinished">
+            Final terminada
+          </span>
+
+          <span *ngIf="!pageState.data?.isFinished && pageState.currentWorldCupStatus.hasActiveFinal">
+            Final en juego
+          </span>
+
+          <span *ngIf="
+          !pageState.data?.isFinished &&
+          !pageState.currentWorldCupStatus.hasActiveFinal &&
+          pageState.currentWorldCupStatus.canStartFinal
+        ">
+            Final pendiente
+          </span>
+
+          <span *ngIf="
+          !pageState.data?.isFinished &&
+          !pageState.currentWorldCupStatus.hasActiveFinal &&
+          !pageState.currentWorldCupStatus.canStartFinal
+        ">
+            Primero debe simularse la final.
+          </span>
+        </p>
+
+        <ng-container *ngIf="pageState.data as data">
+          <p *ngIf="data.isFinished">
+            <strong>Resultado:</strong>
+            {{ data.teamName }} {{ data.score }} {{ data.opponentName }}
+          </p>
+
+          <p *ngIf="data.isFinished">
+            La final terminó. Para jugar otra final, primero debe simular una nuevamente.
+          </p>
+        </ng-container>
+      </section>
+    </aside>
+  </main>
+</section>

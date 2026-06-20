@@ -1,0 +1,48 @@
+<section class="card">
+  <div class="card-header">
+    <span class="card-title">Rivales Históricos</span>
+    <span class="badge badge-primary">{{ pageState.selectedTeamLabel }}</span>
+  </div>
+
+  <div class="empty-state" *ngIf="pageState.loading">
+    <div class="empty-icon">⏳</div>
+    <p>Cargando rivales históricos...</p>
+  </div>
+
+  <div class="empty-state" *ngIf="!pageState.loading && pageState.errorMessage">
+    <div class="empty-icon">⚠️</div>
+    <p>{{ pageState.errorMessage }}</p>
+  </div>
+
+  <div class="empty-state" *ngIf="!pageState.loading && !pageState.errorMessage && pageState.rivals.length === 0">
+    <div class="empty-icon">🏳️</div>
+    <p>Este equipo no tiene rivales históricos registrados.</p>
+  </div>
+
+  <section *ngIf="!pageState.loading && !pageState.errorMessage && pageState.rivals.length > 0">
+    <p class="rivals-count">{{ pageState.totalRivals }} rivales encontrados</p>
+    <ul class="rivals-grid">
+      <li class="rival-card" *ngFor="let rival of pageState.rivals">
+        <div class="rival-flag">{{ rival.flag }}</div>
+        <div class="rival-info">
+          <strong class="rival-name">{{ rival.name }}</strong>
+          <span class="rival-confederation">{{ rival.confederation }}</span>
+          <div class="rival-rating">
+            <span class="rival-rating-label">Overall</span>
+            <div class="rival-rating-bar">
+              <div class="rival-rating-fill" [style.width.%]="rival.overallRating"></div>
+            </div>
+            <span class="rival-rating-value">{{ rival.overallRating }}</span>
+          </div>
+          <span class="rival-tactics" *ngIf="rival.strategy || rival.formation">
+            <span *ngIf="rival.strategy">⚔️ {{ rival.strategy }}</span>
+            <span class="rival-tactics-separator" *ngIf="rival.strategy && rival.formation">·</span>
+            <span *ngIf="rival.formation">🗺️ {{ rival.formation }}</span>
+          </span>
+          <span class="rival-detail">👔 {{ rival.coachName || 'Sin datos' }}</span>
+          <span class="rival-detail">🅲 {{ rival.captainName || 'Sin datos' }}</span>
+        </div>
+      </li>
+    </ul>
+  </section>
+</section>

@@ -1,0 +1,395 @@
+.history-card-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.history-badge-id {
+  font-size: 10px;
+}
+
+.history-badge-date {
+  font-size: 10px;
+}
+
+
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 0;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-color);
+}
+
+.card-header {
+  background: linear-gradient(135deg, var(--team-dark) 0%, var(--team-primary) 100%);
+  padding: 28px 32px;
+  border-bottom: 2px solid var(--team-primary);
+}
+
+.card-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--team-text-light);
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+
+.info-bar {
+  background: var(--bg-card-hover);
+  padding: 20px 32px;
+  margin: 24px 32px 0;
+  border-radius: var(--radius);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  border-left: 4px solid var(--team-primary);
+}
+
+.info-bar p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+}
+
+.info-bar strong {
+  color: var(--team-primary-contrast);
+  font-weight: 600;
+  margin-right: 8px;
+}
+
+
+.worldcups-container {
+  list-style: none;
+  margin: 0;
+  padding: 32px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 24px;
+}
+
+
+
+.worldcup-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.worldcup-card:hover {
+  border-color: var(--team-primary-contrast);
+  box-shadow: 0 8px 32px rgba(144, 164, 174, 0.15);
+  transform: translateY(-2px);
+}
+
+.worldcup-card h3 {
+  margin: 0;
+  color: var(--team-text-light);
+  font-size: 20px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--team-primary) 0%, var(--team-primary-contrast) 100%);
+  padding: 20px 24px;
+  border-bottom: 2px solid var(--team-primary-contrast);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  user-select: none;
+}
+
+.worldcup-card h3:hover {
+  background: linear-gradient(135deg, var(--team-primary-contrast) 0%, var(--team-primary) 100%);
+}
+
+
+
+.card-title-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, var(--team-primary) 0%, var(--team-primary-contrast) 100%);
+  padding: 20px 24px;
+  border-bottom: 2px solid var(--team-primary-contrast);
+  gap: 12px;
+}
+
+.card-title-bar h3 {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  flex: 1;
+  color: var(--team-text-light);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+
+
+.final-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: var(--bg-card-hover);
+  border-bottom: 1px solid var(--border-color);
+  font-size: 13px;
+}
+
+.date-label {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.date-value {
+  color: var(--team-primary-contrast);
+  font-weight: 600;
+}
+
+
+
+.podium-grid {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(85px, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.podium-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px;
+  background: var(--bg-card-hover);
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  transition: all 0.2s ease;
+}
+
+.podium-item:hover {
+  border-color: var(--team-primary-contrast);
+  background: rgba(96, 125, 139, 0.1);
+  transform: translateY(-2px);
+}
+
+.medal {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.team-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+}
+
+.flag {
+  font-size: 32px;
+  line-height: 1;
+}
+
+.team-name {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: center;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+
+
+.podium-section,
+.stats-section,
+.highlights-section {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.3s ease,
+              padding 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 0 24px;
+}
+
+.podium-section {
+  max-height: 400px;
+  opacity: 1;
+  padding: 20px 24px;
+}
+
+.worldcup-card:hover .stats-section,
+.worldcup-card:hover .highlights-section {
+  max-height: 500px;
+  opacity: 1;
+  padding: 20px 24px;
+}
+
+.podium-section {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.stats-section {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.podium-section h4,
+.stats-section h4,
+.highlights-section h4 {
+  color: var(--team-primary-contrast);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  margin: 0 0 16px 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--team-primary);
+  opacity: 0.9;
+}
+
+.podium-section p,
+.stats-section p,
+.highlights-section p {
+  margin: 10px 0;
+  font-size: 13px;
+  color: var(--text-primary);
+  line-height: 1.6;
+  padding-left: 12px;
+  border-left: 3px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.podium-section p:hover,
+.stats-section p:hover,
+.highlights-section p:hover {
+  border-left-color: var(--team-primary-contrast);
+  color: var(--team-accent);
+  padding-left: 16px;
+}
+
+.podium-section strong,
+.stats-section strong,
+.highlights-section strong {
+  color: var(--team-primary-contrast);
+  font-weight: 600;
+}
+
+
+.worldcup-card hr {
+  display: none;
+}
+
+
+
+.loading {
+  padding: 60px 32px;
+  text-align: center;
+  color: var(--team-primary-contrast);
+  font-size: 16px;
+  font-weight: 500;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.alert {
+  padding: 16px 24px;
+  margin: 24px 32px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  border-left: 4px solid;
+}
+
+.alert-danger {
+  background: rgba(229, 57, 53, 0.1);
+  color: #ff6b6b;
+  border-left-color: #e53935;
+}
+
+.alert-info {
+  background: rgba(66, 133, 244, 0.1);
+  color: #4285f4;
+  border-left-color: #1976d2;
+}
+
+
+@media (max-width: 960px) {
+  .history-card-meta {
+    align-items: flex-start;
+  }
+
+  .info-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .worldcups-container {
+    grid-template-columns: 1fr;
+    padding: 24px;
+  }
+
+  .card-header {
+    padding: 20px 24px;
+  }
+
+  .card-title {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .card-header {
+    padding: 16px;
+  }
+
+  .card-title {
+    font-size: 20px;
+  }
+
+  .info-bar {
+    margin: 16px;
+    padding: 16px;
+  }
+
+  .worldcups-container {
+    padding: 16px;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .worldcup-card h3 {
+    font-size: 18px;
+    padding: 16px;
+  }
+
+  .podium-section,
+  .stats-section,
+  .highlights-section {
+    padding: 16px !important;
+  }
+
+  .podium-section p,
+  .stats-section p,
+  .highlights-section p {
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,85 @@
+<section class="card">
+  <div class="card-header">
+    <span class="card-title">Tablas de posiciones</span>
+  </div>
+
+  <ng-container *ngIf="pageState as pageState">
+    <div class="empty-state" *ngIf="pageState.loading">
+      <div class="empty-icon">⏳</div>
+      <p>Cargando grupos...</p>
+    </div>
+
+    <div class="empty-state" *ngIf="!pageState.loading && pageState.errorMessage">
+      <div class="empty-icon">⚠️</div>
+      <p>{{ pageState.errorMessage }}</p>
+    </div>
+
+    <div class="empty-state mt-16"
+      *ngIf="!pageState.loading && !pageState.errorMessage && pageState.showNoSimulationState">
+      <div class="empty-icon">🏟️</div>
+      <p>Todavía no hay mundial simulado. Ejecutá una simulación para generar la fase de grupos.</p>
+    </div>
+
+    <nav class="group-tabs" *ngIf="pageState.groups.length > 0" role="tablist" aria-label="Selector de grupos">
+      <button *ngFor="let group of pageState.groups" type="button" role="tab" id="group-tab-{{ group.group }}"
+        [attr.aria-controls]="'group-panel-' + group.group"
+        [attr.aria-selected]="group.group === pageState.selectedGroup"
+        [class.active]="group.group === pageState.selectedGroup" (click)="onSelectGroup(group.group)">
+        Grupo {{ group.group }}
+      </button>
+    </nav>
+
+    <article class="group-table" *ngIf="pageState.selectedGroupData" role="tabpanel"
+      [attr.aria-labelledby]="'group-tab-' + pageState.selectedGroup"
+      [attr.id]="'group-panel-' + pageState.selectedGroup">
+
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Equipos (Confederación)</th>
+            <th scope="col">PTS</th>
+            <th scope="col">PJ</th>
+            <th scope="col">GOLES</th>
+            <th scope="col">+/-</th>
+            <th scope="col">G</th>
+            <th scope="col">E</th>
+            <th scope="col">P</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let team of pageState.selectedGroupData.teams" [class.selected-team]="team.isSelectedTeam">
+            <td class="position-cell" [ngClass]="{'qualified': team.isQualified, 'best-third': team.isBestThird}">{{
+              team.position }}</td>
+            <td> {{team.teamFlag}} {{ team.teamName }} ({{ team.confederation }})</td>
+            <td>{{ team.points }}</td>
+            <td>{{ team.played }}</td>
+            <td>{{ team.goalsFor }}:{{ team.goalsAgainst }}</td>
+            <td>{{ team.goalDifference }}</td>
+            <td>{{ team.wins }}</td>
+            <td>{{ team.draws }}</td>
+            <td>{{ team.losses }}</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr class="summary-row">
+            <td colspan="9">
+              <strong>Partidos jugados:</strong> {{ pageState.selectedGroupData.matchesPlayed }}
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <dl class="classification-legend">
+        <dt>
+          <span class="qualification-mark qualification-mark-qualified">●</span>
+          Clasificado
+        </dt>
+        <dt>
+          <span class="qualification-mark qualification-mark-best-third">●</span>
+          Tercer Clasificado
+        </dt>
+      </dl>
+    </article>
+  </ng-container>
+</section>

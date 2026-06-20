@@ -1,0 +1,105 @@
+.rivals-count {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin: 12px 0 16px;
+}
+
+.rivals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rival-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg-card);
+}
+
+.rival-flag {
+  font-size: 36px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.rival-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  width: 100%;
+}
+
+.rival-name {
+  font-size: 15px;
+  color: var(--text-primary);
+}
+
+.rival-confederation {
+  font-size: 12px;
+  color: var(--team-primary);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.rival-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 0;
+}
+
+.rival-rating-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  min-width: 38px;
+}
+
+.rival-rating-bar {
+  flex: 1;
+  height: 6px;
+  background: var(--border-color);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.rival-rating-fill {
+  height: 100%;
+  background: var(--team-primary);
+  border-radius: 3px;
+}
+
+.rival-rating-value {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  min-width: 24px;
+  text-align: right;
+}
+
+.rival-tactics {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--team-primary);
+}
+
+.rival-tactics-separator {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.rival-detail {
+  font-size: 13px;
+  color: var(--text-muted);
+}

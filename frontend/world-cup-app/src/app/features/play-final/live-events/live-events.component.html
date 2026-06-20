@@ -1,0 +1,123 @@
+<main class="live-layout">
+
+  <section class="card">
+    <header class="card-header">
+      <h1 class="card-title">
+        <span class="title-icon">📡</span> Transmisión en Vivo
+      </h1>
+      <span *ngIf="pageState.data?.isActive" class="badge badge-primary">EN JUEGO</span>
+      <span *ngIf="!pageState.data?.isActive && pageState.data?.isFinished" class="badge badge-primary">FINALIZADO</span>
+    </header>
+
+    <div *ngIf="pageState.loading" class="empty-state">
+      <div class="empty-icon">⏳</div>
+      <p>Cargando eventos en vivo...</p>
+    </div>
+
+    <div *ngIf="!pageState.loading && pageState.errorMessage" class="empty-state">
+      <div class="empty-icon">⚠️</div>
+      <p>{{ pageState.errorMessage }}</p>
+    </div>
+
+    <div *ngIf="!pageState.loading && !pageState.errorMessage">
+
+      <div class="live-score-bar mt-16">
+        <div class="live-team-lbl">
+          <div>{{pageState.data?.team?.name}} {{pageState.data?.team?.flag}}</div>
+          <div class="formation-size">{{pageState.data?.team?.formation}}</div>
+          <div class="strategy-size">{{pageState.data?.team?.strategyLabel}}</div>
+        </div>
+
+        <div class="text-center">
+          <div class="live-score-display">{{pageState.data?.score}}</div>
+          <div class="live-meta">{{pageState.data?.minute}}' ⏱️ (Turno {{pageState.data?.turn}})</div>
+          <div class="live-meta">Zona: {{pageState.data?.zoneLabel}}</div>
+        </div>
+
+        <div class="live-opponent-lbl">
+          <div>{{pageState.data?.opponent?.flag}} {{pageState.data?.opponent?.name}}</div>
+          <div class="formation-size">{{pageState.data?.opponent?.formation}}</div>
+          <div class="strategy-size">{{pageState.data?.opponent?.strategyLabel}}</div>
+        </div>
+      </div>
+
+      <div class="mt-20">
+        <h3 class="section-subtitle">
+          Eventos del Partido
+        </h3>
+
+        <div class="event-list">
+          <article *ngFor="let event of pageState.data?.events" 
+                   class="ev-item" 
+                   [ngClass]="'ev-' + event.style"
+                   [class.ev-team-right]="event.teamId === pageState.data?.opponent?.id">
+            
+            <div class="ev-side ev-left">
+              <div *ngIf="event.teamId === pageState.data?.team?.id || !event.teamId" class="ev-icon">{{event.icon}}</div>
+              <div *ngIf="event.teamId === pageState.data?.team?.id || !event.teamId" class="ev-text">{{event.text}}</div>
+            </div>
+
+            <time class="ev-min">{{event.minuteLabel}}</time>
+
+            <div class="ev-side ev-right">
+              <div *ngIf="event.teamId === pageState.data?.opponent?.id" class="ev-text">{{event.text}}</div>
+              <div *ngIf="event.teamId === pageState.data?.opponent?.id" class="ev-icon">{{event.icon}}</div>
+            </div>
+
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="card sidebar-panel">
+    <header class="card-header">
+      <h2 class="card-title">Estadísticas</h2>
+    </header>
+
+    <div *ngIf="pageState.loading" class="empty-state">
+      <div class="empty-icon">⏳</div>
+      <p>Cargando estadísticas...</p>
+    </div>
+
+    <div *ngIf="!pageState.loading && pageState.errorMessage" class="empty-state">
+      <div class="empty-icon">⚠️</div>
+      <p>Sin datos</p>
+    </div>
+
+    <div *ngIf="!pageState.loading && !pageState.errorMessage" class="mt-16">
+      <div class="stat-row">
+        <span>Resultado</span>
+        <span>{{pageState.data?.team?.flag}} {{pageState.data?.score}} {{pageState.data?.opponent?.flag}}</span>
+      </div>
+      <div class="stat-row">
+        <span>Goles Totales:</span>
+        <span>{{pageState.data?.summary?.totalGoals || 0}}</span>
+      </div>
+      <div class="stat-row">
+        <span>Amarillas (Local):</span>
+        <span>{{pageState.data?.summary?.teamYellowCards || 0}}</span>
+      </div>
+      <div class="stat-row">
+        <span>Rojas (Local):</span>
+        <span>{{pageState.data?.summary?.teamRedCards || 0}}</span>
+      </div>
+      <div class="stat-row">
+        <span>Amarillas (Visitante):</span>
+        <span>{{pageState.data?.summary?.opponentYellowCards || 0}}</span>
+      </div>
+      <div class="stat-row">
+        <span>Rojas (Visitante):</span>
+        <span>{{pageState.data?.summary?.opponentRedCards || 0}}</span>
+      </div>
+      <div class="stat-row">
+        <span>Cantidad de eventos registrados: </span>
+        <span>{{pageState.data?.events?.length || 0}}</span>
+      </div>
+      <div class="stat-row">
+        <span>Jugador del partido:</span>
+        <span>{{pageState.data?.playerOfMatch?.playerName || 'Sin definir'}} {{pageState.data?.playerOfMatch?.teamFlag ? pageState.data?.playerOfMatch?.teamFlag : ''}}</span>
+      </div>
+    </div>
+  </aside>
+</main>

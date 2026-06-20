@@ -1,0 +1,58 @@
+.journey-section {
+  margin-top: 16px;
+}
+
+.journey-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.j-loss {
+  background: rgba(244, 67, 54, 0.15);
+  color: #f44336;
+}
+
+.j-draw {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-muted);
+}
+
+.journey-res {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.journey-stage {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-transform: uppercase;
+}
+
+.journey-result {
+  text-transform: uppercase;
+}
+
+.journey-summary {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 4px 0 14px;
+}
+
+.journey-played {
+  display: inline-block;
+  font-size: 13px;
+  color: var(--text-muted);
+  padding: 8px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+}
+
+.journey-played strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}

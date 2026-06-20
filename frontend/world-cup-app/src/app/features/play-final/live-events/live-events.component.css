@@ -1,0 +1,31 @@
+.event-list {
+  max-height: 56vh;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.text-center {
+  text-align: center;
+}
+
+.title-icon {
+  font-size: 18px;
+  margin-right: 6px;
+}
+
+.section-subtitle {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
